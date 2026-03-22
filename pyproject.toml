@@ -1,0 +1,82 @@
+[build-system]
+requires = ["setuptools>=45", "setuptools-scm[toml]>=6.2", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cudf-ta-lib"
+dynamic = ["version"]
+description = "GPU-accelerated technical analysis library using cuDF"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "cudf-ta-lib Team"},
+]
+keywords = ["technical analysis", "trading", "finance", "cudf", "gpu", "cuda"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Financial and Insurance Industry",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business :: Financial :: Investment",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+requires-python = ">=3.9"
+dependencies = [
+    "numpy>=1.21.0",
+    "pandas>=1.3.0",
+]
+
+[project.optional-dependencies]
+gpu = [
+    "cudf-cu11>=23.0.0; platform_system=='Linux'",
+    "cudf-cu12>=23.0.0; platform_system=='Linux'",
+]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "pytest-benchmark>=4.0.0",
+    "black>=23.0.0",
+    "flake8>=6.0.0",
+    "mypy>=1.0.0",
+]
+docs = [
+    "sphinx>=5.0.0",
+    "sphinx-rtd-theme>=1.2.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/yourusername/cudf-ta-lib"
+Documentation = "https://cudf-ta-lib.readthedocs.io"
+Repository = "https://github.com/yourusername/cudf-ta-lib.git"
+Issues = "https://github.com/yourusername/cudf-ta-lib/issues"
+
+[tool.setuptools]
+packages = ["cudf_ta"]
+
+[tool.setuptools_scm]
+write_to = "cudf_ta/_version.py"
+
+[tool.black]
+line-length = 100
+target-version = ['py39', 'py310', 'py311', 'py312']
+
+[tool.mypy]
+python_version = "3.9"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "--strict-markers -v"
+markers = [
+    "gpu: marks tests requiring GPU/cuDF",
+    "slow: marks slow tests",
+]
