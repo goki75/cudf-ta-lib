@@ -24,7 +24,9 @@ A high-performance technical analysis library built on **cuDF** (CUDA DataFrames
 ### Basic Installation (CPU Only)
 
 ```bash
-pip install cudf-ta-lib
+git clone https://github.com/goki75/cudf-ta-lib.git
+cd cudf-ta-lib
+pip install -e
 ```
 
 ### With GPU Support (Recommended)
@@ -42,7 +44,7 @@ pip install cudf-ta-lib
 ### Development Installation
 
 ```bash
-git clone https://github.com/yourusername/cudf-ta-lib.git
+git clone https://github.com/goki75/cudf-ta-lib.git
 cd cudf-ta-lib
 pip install -e ".[dev]"
 ```
@@ -515,7 +517,7 @@ We welcome contributions! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guid
 ### Development Setup
 
 ```bash
-git clone https://github.com/yourusername/cudf-ta-lib.git
+git clone https://github.com/goki75/cudf-ta-lib.git
 cd cudf-ta-lib
 python -m venv venv
 source venv/bin/activate  # On Windows: venv\Scripts\activate
@@ -589,14 +591,14 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 🙏 Acknowledgments
 
-- Inspired by [pandas-ta](https://github.com/twopirllc/pandas-ta) and [pandas-ta-classic](https://github.com/yourusername/pandas-ta-classic)
+- Inspired by [pandas-ta](https://github.com/twopirllc/pandas-ta) 
 - GPU acceleration powered by [RAPIDS cuDF](https://rapids.ai/)
 - Technical analysis algorithms based on established financial literature
 
 ## 📞 Support
 
-- **Issues**: [GitHub Issues](https://github.com/yourusername/cudf-ta-lib/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/yourusername/cudf-ta-lib/discussions)
+- **Issues**: [GitHub Issues](https://github.com/goki75/cudf-ta-lib/issues)
+- **Discussions**: [GitHub Discussions](https://github.com/goki75/cudf-ta-lib/discussions)
 - **Email**: support@cudf-ta-lib.com
 
 ## 🗺️ Roadmap
@@ -639,9 +641,6 @@ pip install -r requirements-gpu.txt
 pip install -r requirements-dev.txt
 ```
 
-## ⭐ Star History
-
-[![Star History Chart](https://api.star-history.com/svg?repos=yourusername/cudf-ta-lib&type=Date)](https://star-history.com/#yourusername/cudf-ta-lib&Date)
 
 ---
 
