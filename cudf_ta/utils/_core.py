@@ -186,8 +186,14 @@ def verify_series(
 
     has_length = min_length is not None and isinstance(min_length, (int, float))
 
-    # Check if it's a valid Series type
-    is_valid_series = isinstance(series, (Series,))
+    # Check if it's a valid Series type (pandas or cuDF)
+    try:
+        import pandas as pd
+
+        is_valid_series = isinstance(series, pd.Series)
+    except ImportError:
+        is_valid_series = False
+
     if CUDF_AVAILABLE:
         is_valid_series = is_valid_series or isinstance(series, cudf.Series)
 

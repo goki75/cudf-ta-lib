@@ -238,6 +238,9 @@ def stoch(
     # Calculate %K
     stoch_k = 100 * (close - lowest_low) / diff
 
+    # Clip to valid range 0-100
+    stoch_k = stoch_k.clip(0, 100)
+
     # Smooth %K
     if smooth_k > 1:
         stoch_k = stoch_k.rolling(window=smooth_k, min_periods=smooth_k).mean()
@@ -334,6 +337,9 @@ def willr(
     diff = non_zero_range(highest_high, lowest_low)
 
     willr_values = -100 * (highest_high - close) / diff
+
+    # Clip to valid range -100 to 0
+    willr_values = willr_values.clip(-100, 0)
 
     # Apply offset
     if offset != 0:
