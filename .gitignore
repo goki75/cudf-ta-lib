@@ -73,6 +73,11 @@ Thumbs.db
 upload_script.sh
 UPLOAD_TO_GITHUB.md
 
+#UNECESSARY FILE
+IMPLEMENTATION_SUMMARY.md
+INDICATOR_INVENTORY.md
+PROJECT_COMPLETION.md
+
 # Local development
 .env
 .env.local
