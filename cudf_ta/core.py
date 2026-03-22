@@ -450,4 +450,329 @@ class CUDFTAAccessor(CUDFTA):
         df.ta.sma(length=20)  # Returns SMA
     """
 
+    # Overlap Indicators - Price Transforms
+    def hl2(self, offset: Optional[int] = None, **kwargs) -> Optional[pd.Series]:
+        """High-Low Average"""
+        high = self._get_column("high")
+        low = self._get_column("low")
+        return hl2(high, low, offset=offset, **kwargs)
+
+    def hlc3(self, offset: Optional[int] = None, **kwargs) -> Optional[pd.Series]:
+        """High-Low-Close Average"""
+        high = self._get_column("high")
+        low = self._get_column("low")
+        close = self._get_column("close")
+        return hlc3(high, low, close, offset=offset, **kwargs)
+
+    def ohlc4(self, offset: Optional[int] = None, **kwargs) -> Optional[pd.Series]:
+        """Open-High-Low-Close Average"""
+        open_ = self._get_column("open")
+        high = self._get_column("high")
+        low = self._get_column("low")
+        close = self._get_column("close")
+        return ohlc4(open_, high, low, close, offset=offset, **kwargs)
+
+    # Overlap Indicators - Additional MAs
+    def trima(
+        self, length: Optional[int] = None, offset: Optional[int] = None, **kwargs
+    ) -> Optional[pd.Series]:
+        """Triangular Moving Average"""
+        close = self._get_column("close")
+        return trima(close, length=length, offset=offset, **kwargs)
+
+    def rma(
+        self, length: Optional[int] = None, offset: Optional[int] = None, **kwargs
+    ) -> Optional[pd.Series]:
+        """Wilder's Moving Average"""
+        close = self._get_column("close")
+        return rma(close, length=length, offset=offset, **kwargs)
+
+    def vwma(
+        self, length: Optional[int] = None, offset: Optional[int] = None, **kwargs
+    ) -> Optional[pd.Series]:
+        """Volume Weighted Moving Average"""
+        close = self._get_column("close")
+        volume = self._get_column("volume")
+        return vwma(close, volume, length=length, offset=offset, **kwargs)
+
+    def t3(
+        self, length: Optional[int] = None, offset: Optional[int] = None, **kwargs
+    ) -> Optional[pd.Series]:
+        """T3 Moving Average"""
+        close = self._get_column("close")
+        return t3(close, length=length, offset=offset, **kwargs)
+
+    def zlma(
+        self, length: Optional[int] = None, offset: Optional[int] = None, **kwargs
+    ) -> Optional[pd.Series]:
+        """Zero Lag Moving Average"""
+        close = self._get_column("close")
+        return zlma(close, length=length, offset=offset, **kwargs)
+
+    def kama(
+        self, length: Optional[int] = None, offset: Optional[int] = None, **kwargs
+    ) -> Optional[pd.Series]:
+        """Kaufman Adaptive Moving Average"""
+        close = self._get_column("close")
+        return kama(close, length=length, offset=offset, **kwargs)
+
+    def hma(
+        self, length: Optional[int] = None, offset: Optional[int] = None, **kwargs
+    ) -> Optional[pd.Series]:
+        """Hull Moving Average"""
+        close = self._get_column("close")
+        return hma(close, length=length, offset=offset, **kwargs)
+
+    def midpoint(
+        self, length: Optional[int] = None, offset: Optional[int] = None, **kwargs
+    ) -> Optional[pd.Series]:
+        """Midpoint"""
+        high = self._get_column("high")
+        low = self._get_column("low")
+        return midpoint(high, low, length=length, offset=offset, **kwargs)
+
+    # Momentum Indicators - Additional
+    def ao(
+        self,
+        fast: Optional[int] = None,
+        slow: Optional[int] = None,
+        offset: Optional[int] = None,
+        **kwargs,
+    ) -> Optional[pd.Series]:
+        """Awesome Oscillator"""
+        high = self._get_column("high")
+        low = self._get_column("low")
+        return ao(high, low, fast=fast, slow=slow, offset=offset, **kwargs)
+
+    def apo(
+        self,
+        fast: Optional[int] = None,
+        slow: Optional[int] = None,
+        offset: Optional[int] = None,
+        **kwargs,
+    ) -> Optional[pd.Series]:
+        """Absolute Price Oscillator"""
+        close = self._get_column("close")
+        return apo(close, fast=fast, slow=slow, offset=offset, **kwargs)
+
+    def bias(
+        self, length: Optional[int] = None, offset: Optional[int] = None, **kwargs
+    ) -> Optional[pd.Series]:
+        """Bias"""
+        close = self._get_column("close")
+        return bias(close, length=length, offset=offset, **kwargs)
+
+    def bop(self, offset: Optional[int] = None, **kwargs) -> Optional[pd.Series]:
+        """Balance of Power"""
+        open_ = self._get_column("open")
+        high = self._get_column("high")
+        low = self._get_column("low")
+        close = self._get_column("close")
+        return bop(open_, high, low, close, offset=offset, **kwargs)
+
+    def cmo(
+        self, length: Optional[int] = None, offset: Optional[int] = None, **kwargs
+    ) -> Optional[pd.Series]:
+        """Chande Momentum Oscillator"""
+        close = self._get_column("close")
+        return cmo(close, length=length, offset=offset, **kwargs)
+
+    def roc(
+        self, length: Optional[int] = None, offset: Optional[int] = None, **kwargs
+    ) -> Optional[pd.Series]:
+        """Rate of Change"""
+        close = self._get_column("close")
+        return roc(close, length=length, offset=offset, **kwargs)
+
+    def mom(
+        self, length: Optional[int] = None, offset: Optional[int] = None, **kwargs
+    ) -> Optional[pd.Series]:
+        """Momentum"""
+        close = self._get_column("close")
+        return mom(close, length=length, offset=offset, **kwargs)
+
+    def ppo(
+        self,
+        fast: Optional[int] = None,
+        slow: Optional[int] = None,
+        offset: Optional[int] = None,
+        **kwargs,
+    ) -> Optional[pd.Series]:
+        """Percentage Price Oscillator"""
+        close = self._get_column("close")
+        return ppo(close, fast=fast, slow=slow, offset=offset, **kwargs)
+
+    def trix(
+        self, length: Optional[int] = None, offset: Optional[int] = None, **kwargs
+    ) -> Optional[pd.Series]:
+        """TRIX"""
+        close = self._get_column("close")
+        return trix(close, length=length, offset=offset, **kwargs)
+
+    def tsi(
+        self,
+        fast: Optional[int] = None,
+        slow: Optional[int] = None,
+        offset: Optional[int] = None,
+        **kwargs,
+    ) -> Optional[pd.Series]:
+        """True Strength Index"""
+        close = self._get_column("close")
+        return tsi(close, fast=fast, slow=slow, offset=offset, **kwargs)
+
+    def stochrsi(
+        self, length: Optional[int] = None, offset: Optional[int] = None, **kwargs
+    ) -> Optional[pd.DataFrame]:
+        """Stochastic RSI"""
+        close = self._get_column("close")
+        return stochrsi(close, length=length, offset=offset, **kwargs)
+
+    def uo(
+        self,
+        fast: Optional[int] = None,
+        medium: Optional[int] = None,
+        slow: Optional[int] = None,
+        offset: Optional[int] = None,
+        **kwargs,
+    ) -> Optional[pd.Series]:
+        """Ultimate Oscillator"""
+        high = self._get_column("high")
+        low = self._get_column("low")
+        close = self._get_column("close")
+        return uo(
+            high,
+            low,
+            close,
+            fast=fast,
+            medium=medium,
+            slow=slow,
+            offset=offset,
+            **kwargs,
+        )
+
+    def fisher(
+        self, length: Optional[int] = None, offset: Optional[int] = None, **kwargs
+    ) -> Optional[pd.Series]:
+        """Fisher Transform"""
+        high = self._get_column("high")
+        low = self._get_column("low")
+        return fisher(high, low, length=length, offset=offset, **kwargs)
+
+    def kst(self, offset: Optional[int] = None, **kwargs) -> Optional[pd.Series]:
+        """Know Sure Thing"""
+        close = self._get_column("close")
+        return kst(close, offset=offset, **kwargs)
+
+    # Volatility Indicators - Additional
+    def true_range(self, offset: Optional[int] = None, **kwargs) -> Optional[pd.Series]:
+        """True Range"""
+        high = self._get_column("high")
+        low = self._get_column("low")
+        close = self._get_column("close")
+        return true_range(high, low, close, offset=offset, **kwargs)
+
+    def donchian(
+        self, length: Optional[int] = None, offset: Optional[int] = None, **kwargs
+    ) -> Optional[pd.DataFrame]:
+        """Donchian Channels"""
+        high = self._get_column("high")
+        low = self._get_column("low")
+        return donchian(high, low, length=length, offset=offset, **kwargs)
+
+    def aberration(
+        self, length: Optional[int] = None, offset: Optional[int] = None, **kwargs
+    ) -> Optional[pd.DataFrame]:
+        """Aberration"""
+        close = self._get_column("close")
+        return aberration(close, length=length, offset=offset, **kwargs)
+
+    def accbands(
+        self, length: Optional[int] = None, offset: Optional[int] = None, **kwargs
+    ) -> Optional[pd.DataFrame]:
+        """Acceleration Bands"""
+        high = self._get_column("high")
+        low = self._get_column("low")
+        close = self._get_column("close")
+        return accbands(high, low, close, length=length, offset=offset, **kwargs)
+
+    def massi(
+        self, length: Optional[int] = None, offset: Optional[int] = None, **kwargs
+    ) -> Optional[pd.Series]:
+        """Mass Index"""
+        high = self._get_column("high")
+        low = self._get_column("low")
+        return massi(high, low, length=length, offset=offset, **kwargs)
+
+    def rvi(
+        self, length: Optional[int] = None, offset: Optional[int] = None, **kwargs
+    ) -> Optional[pd.Series]:
+        """Relative Volatility Index"""
+        close = self._get_column("close")
+        return rvi(close, length=length, offset=offset, **kwargs)
+
+    # Volume Indicators - Additional
+    def eom(
+        self, length: Optional[int] = None, offset: Optional[int] = None, **kwargs
+    ) -> Optional[pd.Series]:
+        """Ease of Movement"""
+        high = self._get_column("high")
+        low = self._get_column("low")
+        close = self._get_column("close")
+        volume = self._get_column("volume")
+        return eom(high, low, close, volume, length=length, offset=offset, **kwargs)
+
+    def kvo(
+        self,
+        fast: Optional[int] = None,
+        slow: Optional[int] = None,
+        offset: Optional[int] = None,
+        **kwargs,
+    ) -> Optional[pd.Series]:
+        """Klinger Volume Oscillator"""
+        high = self._get_column("high")
+        low = self._get_column("low")
+        close = self._get_column("close")
+        volume = self._get_column("volume")
+        return kvo(
+            high, low, close, volume, fast=fast, slow=slow, offset=offset, **kwargs
+        )
+
+    def efi(
+        self, length: Optional[int] = None, offset: Optional[int] = None, **kwargs
+    ) -> Optional[pd.Series]:
+        """Elder's Force Index"""
+        close = self._get_column("close")
+        volume = self._get_column("volume")
+        return efi(close, volume, length=length, offset=offset, **kwargs)
+
+    def pvt(self, offset: Optional[int] = None, **kwargs) -> Optional[pd.Series]:
+        """Price Volume Trend"""
+        close = self._get_column("close")
+        volume = self._get_column("volume")
+        return pvt(close, volume, offset=offset, **kwargs)
+
+    def vfi(
+        self, length: Optional[int] = None, offset: Optional[int] = None, **kwargs
+    ) -> Optional[pd.Series]:
+        """Volume Flow Indicator"""
+        close = self._get_column("close")
+        volume = self._get_column("volume")
+        return vfi(close, volume, length=length, offset=offset, **kwargs)
+
+    def nvi(
+        self, length: Optional[int] = None, offset: Optional[int] = None, **kwargs
+    ) -> Optional[pd.Series]:
+        """Negative Volume Index"""
+        close = self._get_column("close")
+        volume = self._get_column("volume")
+        return nvi(close, volume, length=length, offset=offset, **kwargs)
+
+    def pvi(
+        self, length: Optional[int] = None, offset: Optional[int] = None, **kwargs
+    ) -> Optional[pd.Series]:
+        """Positive Volume Index"""
+        close = self._get_column("close")
+        volume = self._get_column("volume")
+        return pvi(close, volume, length=length, offset=offset, **kwargs)
+
     pass
