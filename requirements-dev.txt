@@ -1,0 +1,32 @@
+# Development Requirements
+# Install with: pip install -r requirements-dev.txt
+
+# Include core requirements
+-r requirements.txt
+
+# Testing
+pytest>=7.0.0
+pytest-cov>=4.0.0
+pytest-benchmark>=4.0.0
+pytest-xdist>=2.5.0
+hypothesis>=6.0.0
+
+# Code Quality
+black>=23.0.0
+flake8>=6.0.0
+mypy>=1.0.0
+isort>=5.10.0
+pre-commit>=2.20.0
+
+# Type Stubs
+pandas-stubs>=1.5.0
+types-requests>=2.28.0
+
+# Build Tools
+build>=0.8.0
+twine>=4.0.0
+wheel>=0.37.0
+
+# Debugging
+ipdb>=0.13.0
+pdbpp>=0.10.0

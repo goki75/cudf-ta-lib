@@ -1,0 +1,25 @@
+# GPU Requirements
+# Install with: pip install -r requirements-gpu.txt
+# Note: cuDF is only available on Linux with NVIDIA GPU
+
+# Include core requirements
+-r requirements.txt
+
+# CUDA 11.x Support (choose ONE based on your CUDA version)
+cudf-cu11>=23.0.0; platform_system=='Linux'
+# cuml-cu11>=23.0.0; platform_system=='Linux'  # ML algorithms (optional)
+# cugraph-cu11>=23.0.0; platform_system=='Linux'  # Graph analytics (optional)
+
+# OR CUDA 12.x Support (choose ONE based on your CUDA version)
+# cudf-cu12>=23.0.0; platform_system=='Linux'
+# cuml-cu12>=23.0.0; platform_system=='Linux'  # ML algorithms (optional)
+# cugraph-cu12>=23.0.0; platform_system=='Linux'  # Graph analytics (optional)
+
+# GPU Performance Monitoring
+# nvidia-ml-py3>=7.352.0  # NVIDIA Management Library
+
+# Note: Install CUDA toolkit first:
+# https://developer.nvidia.com/cuda-downloads
+# 
+# Verify CUDA installation:
+# nvidia-smi

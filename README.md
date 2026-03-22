@@ -47,6 +47,19 @@ cd cudf-ta-lib
 pip install -e ".[dev]"
 ```
 
+### Alternative: Using Requirements Files
+
+```bash
+# Basic installation
+pip install -r requirements.txt
+
+# With GPU support (Linux only)
+pip install -r requirements-gpu.txt
+
+# Development (includes testing tools)
+pip install -r requirements-dev.txt
+```
+
 ### Requirements
 
 **Required:**
@@ -604,6 +617,27 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - Distributed computing
 - Custom CUDA kernels
 - Numba JIT optimization
+
+## 📋 Requirements Files
+
+The project includes several requirements files for different use cases:
+
+- **`requirements.txt`** - Core dependencies (numpy, pandas)
+- **`requirements-gpu.txt`** - Core + GPU support (cudf)
+- **`requirements-dev.txt`** - Development dependencies (testing, linting)
+
+Install the appropriate file based on your needs:
+
+```bash
+# Production (CPU only)
+pip install -r requirements.txt
+
+# Production (GPU accelerated)
+pip install -r requirements-gpu.txt
+
+# Development
+pip install -r requirements-dev.txt
+```
 
 ## ⭐ Star History
 
