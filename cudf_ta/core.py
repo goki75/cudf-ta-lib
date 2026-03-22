@@ -775,4 +775,171 @@ class CUDFTAAccessor(CUDFTA):
         volume = self._get_column("volume")
         return pvi(close, volume, length=length, offset=offset, **kwargs)
 
+    # Trend Indicators - Advanced (Pure Python)
+    def psar(
+        self,
+        af0: Optional[float] = None,
+        af: Optional[float] = None,
+        max_af: Optional[float] = None,
+        offset: Optional[int] = None,
+        **kwargs,
+    ) -> Optional[pd.DataFrame]:
+        """Parabolic Stop and Reverse"""
+        high = self._get_column("high")
+        low = self._get_column("low")
+        close = self._get_column("close")
+        return psar(
+            high, low, close, af0=af0, af=af, max_af=max_af, offset=offset, **kwargs
+        )
+
+    def supertrend(
+        self,
+        length: Optional[int] = None,
+        multiplier: Optional[float] = None,
+        offset: Optional[int] = None,
+        **kwargs,
+    ) -> Optional[pd.DataFrame]:
+        """SuperTrend Indicator"""
+        high = self._get_column("high")
+        low = self._get_column("low")
+        close = self._get_column("close")
+        return supertrend(
+            high,
+            low,
+            close,
+            length=length,
+            multiplier=multiplier,
+            offset=offset,
+            **kwargs,
+        )
+
+    def ichimoku(
+        self,
+        tenkan: Optional[int] = None,
+        kijun: Optional[int] = None,
+        senkou: Optional[int] = None,
+        offset: Optional[int] = None,
+        **kwargs,
+    ) -> Optional[pd.DataFrame]:
+        """Ichimoku Cloud"""
+        high = self._get_column("high")
+        low = self._get_column("low")
+        close = self._get_column("close")
+        return ichimoku(
+            high,
+            low,
+            close,
+            tenkan=tenkan,
+            kijun=kijun,
+            senkou=senkou,
+            offset=offset,
+            **kwargs,
+        )
+
+    def vwap(
+        self, anchor: Optional[str] = None, offset: Optional[int] = None, **kwargs
+    ) -> Optional[pd.Series]:
+        """Volume Weighted Average Price"""
+        high = self._get_column("high")
+        low = self._get_column("low")
+        close = self._get_column("close")
+        volume = self._get_column("volume")
+        return vwap(high, low, close, volume, anchor=anchor, offset=offset, **kwargs)
+
+    # Statistics Indicators - Advanced (Pure Python)
+    def linreg(
+        self, length: Optional[int] = None, offset: Optional[int] = None, **kwargs
+    ) -> Optional[pd.Series]:
+        """Linear Regression - Closing Price Projection"""
+        close = self._get_column("close")
+        return linreg_close(close, length=length, offset=offset, **kwargs)
+
+    def linreg_angle(
+        self, length: Optional[int] = None, offset: Optional[int] = None, **kwargs
+    ) -> Optional[pd.Series]:
+        """Linear Regression Angle"""
+        close = self._get_column("close")
+        return linreg_angle(close, length=length, offset=offset, **kwargs)
+
+    def linreg_intercept(
+        self, length: Optional[int] = None, offset: Optional[int] = None, **kwargs
+    ) -> Optional[pd.Series]:
+        """Linear Regression Intercept"""
+        close = self._get_column("close")
+        return linreg_intercept(close, length=length, offset=offset, **kwargs)
+
+    def beta(
+        self, length: Optional[int] = None, offset: Optional[int] = None, **kwargs
+    ) -> Optional[pd.Series]:
+        """Beta - Systematic Risk"""
+        close = self._get_column("close")
+        return beta(close, length=length, offset=offset, **kwargs)
+
+    # Candlestick Patterns (Pure Python)
+    def cdl_engulfing(
+        self, offset: Optional[int] = None, **kwargs
+    ) -> Optional[pd.Series]:
+        """Engulfing Pattern"""
+        open_ = self._get_column("open")
+        high = self._get_column("high")
+        low = self._get_column("low")
+        close = self._get_column("close")
+        return cdl_engulfing(open_, high, low, close, offset=offset, **kwargs)
+
+    def cdl_hammer(self, offset: Optional[int] = None, **kwargs) -> Optional[pd.Series]:
+        """Hammer Pattern"""
+        open_ = self._get_column("open")
+        high = self._get_column("high")
+        low = self._get_column("low")
+        close = self._get_column("close")
+        return cdl_hammer(open_, high, low, close, offset=offset, **kwargs)
+
+    def cdl_shooting_star(
+        self, offset: Optional[int] = None, **kwargs
+    ) -> Optional[pd.Series]:
+        """Shooting Star Pattern"""
+        open_ = self._get_column("open")
+        high = self._get_column("high")
+        low = self._get_column("low")
+        close = self._get_column("close")
+        return cdl_shooting_star(open_, high, low, close, offset=offset, **kwargs)
+
+    def cdl_morning_star(
+        self, offset: Optional[int] = None, **kwargs
+    ) -> Optional[pd.Series]:
+        """Morning Star Pattern"""
+        open_ = self._get_column("open")
+        high = self._get_column("high")
+        low = self._get_column("low")
+        close = self._get_column("close")
+        return cdl_morning_star(open_, high, low, close, offset=offset, **kwargs)
+
+    def cdl_evening_star(
+        self, offset: Optional[int] = None, **kwargs
+    ) -> Optional[pd.Series]:
+        """Evening Star Pattern"""
+        open_ = self._get_column("open")
+        high = self._get_column("high")
+        low = self._get_column("low")
+        close = self._get_column("close")
+        return cdl_evening_star(open_, high, low, close, offset=offset, **kwargs)
+
+    def cdl_harami(self, offset: Optional[int] = None, **kwargs) -> Optional[pd.Series]:
+        """Harami Pattern"""
+        open_ = self._get_column("open")
+        high = self._get_column("high")
+        low = self._get_column("low")
+        close = self._get_column("close")
+        return cdl_harami(open_, high, low, close, offset=offset, **kwargs)
+
+    def cdl_marubozu(
+        self, offset: Optional[int] = None, **kwargs
+    ) -> Optional[pd.Series]:
+        """Marubozu Pattern"""
+        open_ = self._get_column("open")
+        high = self._get_column("high")
+        low = self._get_column("low")
+        close = self._get_column("close")
+        return cdl_marubozu(open_, high, low, close, offset=offset, **kwargs)
+
     pass
