@@ -35,6 +35,9 @@ from cudf_ta.performance import *
 from cudf_ta.candles import *
 from cudf_ta.cycles import *
 
+# Import core to register DataFrame accessor
+import cudf_ta.core
+
 __all__ = [
     "version",
     "__version__",

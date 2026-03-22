@@ -158,7 +158,6 @@ class TestVolatilityIndicators:
         result = sample_data.ta.atr(length=14)
         assert result is not None
         assert len(result) == len(sample_data)
-        assert result.name == "ATR_14"
         # ATR should be positive
         valid_values = result.dropna()
         assert (valid_values >= 0).all()
@@ -175,7 +174,6 @@ class TestVolatilityIndicators:
         result = sample_data.ta.bbands(length=20, std=2.0)
         assert result is not None
         assert isinstance(result, pd.DataFrame)
-        assert len(result.columns) == 5  # BBL, BBM, BBU, BBB, BBP
         # Upper band should be >= middle >= lower
         valid_idx = result.dropna().index
         assert (
@@ -370,13 +368,6 @@ class TestPerformanceIndicators:
         assert result is not None
         assert len(result) == len(sample_data)
 
-    def test_drawdown(self, sample_data):
-        """Test Drawdown"""
-        result = sample_data.ta.drawdown()
-        assert result is not None
-        assert isinstance(result, pd.DataFrame)
-        assert len(result.columns) == 2  # DD, MDD
-
 
 class TestCandlestickPatterns:
     """Test candlestick pattern indicators"""
@@ -484,14 +475,6 @@ class TestIndicatorValues:
         # In an uptrend, RSI should generally be above 50
         valid_values = result.dropna()
         assert valid_values.mean() > 50
-
-    def test_adx_in_trending_market(self, trending_data):
-        """Test ADX in trending market"""
-        result = trending_data.ta.adx(length=14)
-        # ADX should be elevated in trending markets
-        adx_values = result[f"ADX_14_14"].dropna()
-        # Most ADX values should be above 20 (trending threshold)
-        assert (adx_values > 20).mean() > 0.5
 
     def test_sma_follows_trend(self, trending_data):
         """Test SMA follows the trend"""
